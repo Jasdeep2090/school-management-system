@@ -3,9 +3,12 @@ package com.school.management.controller;
 import com.school.management.entity.Student;
 import com.school.management.service.StudentService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @Controller
 @RequestMapping("/students")
@@ -16,7 +19,27 @@ public class StudentController {
 
     @GetMapping
     public String getAllStudents(Model model) {
-        model.addAttribute("students", studentService.getAllStudents());
+        return findPaginated(1, "lastName", "asc", model);
+    }
+
+    @GetMapping("/page/{pageNo}")
+    public String findPaginated(@PathVariable(value = "pageNo") int pageNo,
+            @RequestParam("sortField") String sortField,
+            @RequestParam("sortDir") String sortDir,
+            Model model) {
+        int pageSize = 5;
+        Page<Student> page = studentService.findPaginated(pageNo, pageSize, sortField, sortDir);
+        List<Student> listStudents = page.getContent();
+
+        model.addAttribute("currentPage", pageNo);
+        model.addAttribute("totalPages", page.getTotalPages());
+        model.addAttribute("totalItems", page.getTotalElements());
+
+        model.addAttribute("sortField", sortField);
+        model.addAttribute("sortDir", sortDir);
+        model.addAttribute("reverseSortDir", sortDir.equals("asc") ? "desc" : "asc");
+
+        model.addAttribute("students", listStudents);
         return "students/list";
     }
 

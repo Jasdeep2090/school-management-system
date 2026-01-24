@@ -15,12 +15,15 @@ A Spring Boot application for managing students and teachers in a school environ
 ## Features
 
 *   **Student Management**:
-    *   List all students.
+    *   List all students (supports **pagination** and **sorting**).
     *   Add new students.
     *   Edit existing student details.
     *   Delete students.
-*   **Teacher Management**: (Implied structure, based on project controllers)
-    *   List, Add, Edit, Delete capabilities for teachers.
+*   **Teacher Management**:
+    *   List all teachers (supports **pagination** and **sorting**).
+    *   Add new teachers.
+    *   Edit existing teacher details.
+    *   Delete teachers.
 
 ## Getting Started
 
