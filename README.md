@@ -11,6 +11,8 @@ A Spring Boot application for managing students and teachers in a school environ
     *   **Thymeleaf**: Server-side Java template engine for the UI.
 *   **H2 Database**: In-memory database for development and testing.
 *   **Maven**: Dependency management and build tool.
+*   **JUnit 5**: For unit testing.
+*   **Mockito**: For mocking dependencies.
 
 ## Features
 
@@ -24,6 +26,28 @@ A Spring Boot application for managing students and teachers in a school environ
     *   Add new teachers.
     *   Edit existing teacher details.
     *   Delete teachers.
+
+## Testing
+
+Access comprehensive testing tools and reports to ensure code quality.
+
+### Running Unit Tests
+
+Run all unit tests using Maven:
+
+```bash
+./mvnw clean test
+```
+
+### Generating HTML Reports
+
+Generate a readable HTML report for test results:
+
+```bash
+./mvnw surefire-report:report-only
+```
+
+The report will be available at: `target/site/surefire-report.html`
 
 ## Getting Started
 
