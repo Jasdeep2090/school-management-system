@@ -11,4 +11,8 @@ public class HelloController {
     public ResponseEntity<String> sayHello() {
         return ResponseEntity.ok("Hello from School Management System!");
     }
+    @GetMapping("/hello2")
+    public ResponseEntity<String> sayHello() {
+        return ResponseEntity.ok("Hello2 from School Management System!");
+    }
 }
